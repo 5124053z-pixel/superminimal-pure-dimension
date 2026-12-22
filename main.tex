@@ -1,0 +1,515 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Bm}{\mathcal B_m}
+\newcommand{\BB}{\mathfrak B}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\full}{\mathrm{top}}
+\title[Pure dimension for superminimal surfaces]{Pure dimension of the space of full superminimal surfaces in an even-dimensional sphere}
+\author{Akihiro Maeda}
+\date{\today}
+\begin{document}
+\begin{abstract}
+Let $C$ be a closed Riemann surface of genus $g$ and let $n\ge2$. We prove that for every sufficiently large $d$ the space of linearly full branched superminimal immersions of $C$ into the round sphere $S^{2n}$ of degree $d$ is nonempty of pure complex dimension $2d+n^2(1-g)$. This was conjectured by Caniato. The proof compactifies the space of horizontal curves in the twistor space by allowing common zeros of the spinor coordinates. If components of excessive dimension occurred for infinitely many degrees, then maps with a zero of high order would lie in their closure. A weighted rescaling at such a zero produces all rational curves of a certain type, and hence a map in the original component with one very strong branch point. At that map an interpolation argument shows that the space is smooth of the expected dimension.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\subsection{The result}
+Let $C$ be a closed Riemann surface of genus $g$ and let $n\ge2$. A branched superminimal immersion $C\to S^{2n}$ is, up to the antipodal map, the projection of a horizontal holomorphic curve in the twistor space $Z$, the Grassmannian of maximal isotropic $n$-planes in $V=\CC^{2n+1}$. The immersion is linearly full if and only if no nonzero vector of $V$ lies in all planes of the curve. We call such horizontal curves \emph{full}. The \emph{degree} $d$ is the degree with respect to the spinor line bundle, the ample generator of $\Pic(Z)$. Let $\X_d$ be the space of full horizontal holomorphic maps $C\to Z$ of degree $d$, and put
+\[
+ e_d=2d+n^2(1-g).
+\]
+
+\begin{theorem}\label{th:main}
+For fixed $C$ and $n$ there is $d_0$ such that for every $d\ge d_0$ the space $\X_d$ is nonempty and every irreducible component of $\X_d$ has complex dimension $e_d$.
+\end{theorem}
+
+The space of linearly full branched superminimal immersions $C\to S^{2n}$ of degree $d$ consists of two copies of $\X_d$ \cite[Section 1.5]{C}. Theorem~\ref{th:main} is therefore equivalent to \cite[Conjecture 1.2]{C}. 
+
+The question has a longer history. For $g=0$ Bolton and Woodward conjectured that the dimension is $2d+n^2$, and Fern\'andez \cite{F} proved this for all $d$. For $n=2$ and arbitrary genus Chi and Mo \cite{CM} bounded the dimension and conjectured its value for large $d$. We gave a proof with the explicit bound $d\ge164g$ for $g\ge1$ in \cite{M}. Fern\'andez \cite[Theorem 4.1]{F03} proved that full superminimal surfaces of arbitrarily large degree exist for all $C$ and $n$. Caniato \cite[Theorem 1.1]{C} constructed smooth families of dimension $e_d$ for all $C$ and $n$ and an unbounded sequence of degrees.
+
+The theorem gives no explicit value for $d_0$. It does not say that $\X_d$ is smooth, reduced as a scheme, or irreducible.
+
+\subsection{Outline}
+Every component of $\X_d$ has dimension at least $e_d$, and at most $e_d+hg$ with $h=\dim\mathrm{SO}_{2n+1}$. Let $\Q_d\supset\X_d$ be the space obtained by allowing the spinor coordinates of a map to have common zeros, called base points. Let $E$ be the upper limit of $\dim\Q_d-e_d$ for $d\to\infty$. We have to show $E=0$.
+
+In Sections~\ref{sec:acquire} and \ref{sec:excess} we show that a component $Y$ of $\Q_d$ of dimension $e_d+E$ contains $p+Y'$ for a component $Y'$ of $\Q_{d-1}$ of dimension $e_{d-1}+E$ and all $p\in C$. By iteration $Y$ contains $mp+Y_0$ for any fixed $m$, if $d$ is large. In Sections~\ref{sec:rescale} and \ref{sec:model} we rescale $Y$ near a general point of $mp+Y_0$. The limits are rational curves in $Z$. A dimension count, together with the irreducibility of the space of full rational horizontal curves, shows that all rational curves of a certain type occur. We choose one with a branch point of high order $l$ and conclude in Section~\ref{sec:branch} that $Y$ contains many maps with such a branch point. The remaining ramification of these maps is bounded in terms of $n$ and $g$. In Sections~\ref{sec:criterion} and \ref{sec:end} we show by interpolation that $\X_d$ is smooth of dimension $e_d$ at such a map. So $E=0$. Existence in all large degrees is shown in Section~\ref{sec:exist}.
+
+\subsection{Dependence on other work}
+From the companion paper \cite{S} we use the dimension and the irreducibility of the space of full horizontal rational curves of given degree in $Z$, \cite[Theorems A and B]{S}. They are used only in Lemma~\ref{lem:Bm}. The dimension is also due to Fern\'andez \cite{F}. The irreducibility rests on a theorem of Lu, Mukhin and Varchenko \cite{LMV} on Gaudin models. For $n=2$ it is due to Verdier \cite{Ve} and Loo \cite{Lo}. We also use two local computations from \cite{S}, which do not depend on the genus: the filtration of the linearized equation in \cite[Section 3]{S} and the formula for vanishing orders in \cite[Section 10.1]{S}.
+
+\section{Full horizontal maps}\label{sec:flag}
+\subsection{Notation}
+Let $K=K_C$, $N=2n+1$, and let $V=\CC^N$ carry the standard symmetric form $\langle\,,\rangle$. Put
+\[
+ G=\mathrm{SO}(V),\qquad h=\dim G=n(2n+1),\qquad q=\tfrac12n(n+1),
+\]
+so that $h=n^2+2q$. For a holomorphic map $C\to Z$ let $P_1\subset V\otimes\OO_C$ be the pullback of the tautological bundle and $P_0=P_1^\perp$. The map is horizontal if $\partial P_1\subset P_0$.
+
+For a full horizontal map let $P_{i+1}$ be the kernel of the linear map $P_i\to K\otimes(P_{i-1}/P_i)$ induced by $\partial$, for $i\ge1$. The target is a line bundle by induction, and the map is nonzero, since otherwise $P_i$ would be constant. Thus $P_{i+1}$ is a subbundle of rank $n-i$ and $P_{n+1}=0$. Conversely, if these maps are defined and nonzero for $i=1,\ldots,n$, the horizontal map is full. Let $G_i=(P_i/P_{i+1})^*$ and $a_i=\deg G_i$ for $0\le i\le n$. The bundle $G_0$ is trivial. The induced sections $c_i$ of $KG_iG_{i-1}^{-1}$ have divisors $B_i$ of degree $b_i$, $1\le i\le n$. The square of the spinor bundle pulls back to $\det P_1^*$. Hence
+\begin{equation}\label{eq:deg}
+ a_i=i(2-2g)+\sum_{j\le i}b_j,\qquad D_d:=2d+n(n+1)(g-1)=\sum_{j=1}^n(n+1-j)b_j .
+\end{equation}
+For $x\in C$ put
+\[
+ \delta_x=\sum_{j=1}^n(n+1-j)\ord_xB_j,\qquad\text{so that}\quad\sum_x\delta_x=D_d .
+\]
+We call $x$ \emph{ordinary} if $\delta_x=0$. The derivative of the map vanishes at $x$ to order $\ord_xB_1$.
+
+\begin{lemma}\label{lem:orbits}
+Full horizontal maps with given divisor $\sum_jB_j$ form finitely many $G$-orbits. Each orbit has dimension $h$.
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma 2.1]{S} for $g=0$. The proof in general is as follows. Put $E_i=P_{n+1-i}$ for $1\le i\le n$ and $E_{N-i}=E_i^\perp$. Differentiating orthogonality we see that $(E_i)$ is the saturated osculating flag of the curve $E_1=P_n$ in $\PP(V)$, that this curve is not contained in a hyperplane, and that the derivative maps with indices $i$ and $N-i$ are negative transposes of each other. Let $\Lambda=P_n^*$, and let $U\subset H^0(\Lambda)$ be the $N$-dimensional space of coordinates. In an adapted frame the Wronskian of $U$ is a product of derivative coefficients, and its divisor is $N\sum_jB_j$. It is a section of $\Lambda^N\otimes K^{N(N-1)/2}$. So $\Lambda$ is determined up to finitely many choices. For given $\Lambda$ the Wronski map on the Grassmannian of $N$-dimensional subspaces of $H^0(\Lambda)$ is a linear system in the Pl\"ucker coordinates without base points, by the Vandermonde determinant for a basis with distinct vanishing orders. So it is finite, and there are finitely many $U$. If two curves have the same $U$, they are related by some $A\in\mathrm{GL}(V)$ which also relates the osculating hyperplanes, the polars of the points of the curves. Thus $A^tA$ preserves all lines of an irreducible curve spanning $\PP(V)$, and it is scalar. Since $N$ is odd, we can rescale $A$ into $G$. The same argument shows that stabilizers are trivial.
+\end{proof}
+
+\subsection{The lower bound}
+Let $A_1$ be the pullback of $TZ$ and $F_1=K\otimes\bigwedge^2P_1^*$. There is an exact sequence
+\begin{equation}\label{eq:A1}
+ 0\to G_0\otimes P_1^*\to A_1\to\textstyle\bigwedge^2P_1^*\to0 .
+\end{equation}
+For any map to $Z$ the form $\langle\partial s,t\rangle$ on $P_1$ is linear over $\OO_C$ and skew, so it is a section of $F_1$. It vanishes if and only if the map is horizontal. We give $\X_d$ the corresponding scheme structure.
+
+\begin{lemma}\label{lem:lower}
+Every component of $\X_d$ has dimension at least $e_d$.
+\end{lemma}
+\begin{proof}
+The space of maps $C\to Z$ has dimension at least $\chi(A_1)$ at each point. By Serre duality $H^1(F_1)$ is dual to $H^0(\bigwedge^2P_1)\subset\bigwedge^2V$. A nonzero element would be a constant bivector whose support is a nonzero subspace contained in all fibers of $P_1$. So $H^1(F_1)=0$ at full maps, and the spaces $H^0(F_1)$ form a vector bundle of rank $\chi(F_1)$ there. By Riemann--Roch
+\[
+ \chi(A_1)=2nd+(1-g)\tfrac{n(n+1)}2,\qquad\chi(F_1)=2(n-1)d-(1-g)\tfrac{n(n-1)}2 ,
+\]
+and the difference is $e_d$.
+\end{proof}
+
+\section{Quasimaps}\label{sec:quasi}
+Let $\Sp$ be the spin representation, of dimension $2^n$. The spin group acts on it, and $Z\subset\PP(\Sp)$ is the closed orbit of pure spinors.
+
+\begin{definition}
+Let $\Q_d$ be the space of pairs $(L,[F])$ with $L\in\Pic^d(C)$ and $0\ne F\in H^0(L)\otimes\Sp$, such that $F=\sigma_A\cdot s$, where $\sigma_A$ is the canonical section of $\OO(A)$ for an effective divisor $A$ and $s$ represents a full horizontal map $C\to Z$ of degree $d-\deg A$. We call $A$ the \emph{base divisor} and $s$ the \emph{residual map}.
+\end{definition}
+
+The conditions that $F$ is pure and horizontal where it does not vanish are closed algebraic conditions on $F$. So $\Q_d$ is a locally closed subvariety of a projective bundle over $\Pic^d(C)$ if $d>2g-2$. We use the reduced structure. The set $\X_d\subset\Q_d$ is the open subset $A=0$. For $p\in C$ multiplication by the canonical section of $\OO(p)$ gives a closed embedding
+\[
+ \Q_{d-1}\to\Q_d,\qquad y\mapsto p+y,
+\]
+whose image is the set of quasimaps with $p$ in the base divisor. The numbers $\delta_x$ and divisors $B_j$ of a quasimap are those of the residual map.
+
+\begin{lemma}\label{lem:strata}
+Let $p_1,\ldots,p_k\in C$ be distinct. Consider an irreducible locally closed subset of $\Q_d$ on which $m_i=\ord_{p_i}A$ and $\delta_i=\delta_{p_i}$ are constant, and $\deg A=\sum_im_i+a$. Suppose that a general member has $\ell$ points $x\notin\{p_1,\ldots,p_k\}$ with $\delta_x>0$. Then the dimension of the subset is at most
+\[
+ h+\ell+a\ \le\ e_d+hg-\sum_i(2m_i+\delta_i)-a .
+\]
+In particular $\dim\Q_d\le e_d+hg$.
+\end{lemma}
+\begin{proof}
+For a given degree there are finitely many patterns of multiplicities of $A$ and the $B_j$. They define constructible subsets, because the $B_j$ are described by the vanishing orders of minors of derivatives of the curve $P_n$. By Lemma~\ref{lem:orbits} the residual map depends on at most $h+\ell$ parameters, and $A$ on $a$ further ones. By \eqref{eq:deg}, applied to the residual map of degree $d-\deg A$,
+\[
+ \ell\le D_d-2\deg A-\sum_i\delta_i .
+\]
+Since $h+D_d=e_d+hg$, the inequality follows.
+\end{proof}
+
+\section{Spinor coordinates}\label{sec:spinor}
+\subsection{The exterior model}
+Choose a complete isotropic flag in $V$ and an opposite one. Then $\Sp=\bigwedge^\bullet\CC^n$ with basis $e_I$, $I\subset\{1,\ldots,n\}$, where $e_\emptyset=1$ is the vacuum vector. Put $w(I)=\sum_{i\in I}i$ and $\full=\{1,\ldots,n\}$, so $w(\full)=q$. Up to scalars the invariant bilinear form on $\Sp$ pairs $e_I$ with $e_{I^c}$ and with no other basis vector. The spinors in $Z$ with nonzero vacuum coefficient are, up to scalars,
+\begin{equation}\label{eq:chart}
+ (1+u)\wedge\exp(\zeta),\qquad u\in\CC^n,\ \zeta\in\textstyle\bigwedge^2\CC^n .
+\end{equation}
+The unipotent group of the opposite parabolic acts on $\Sp$ by exterior multiplication by elements of this form, that is, by $(u,\zeta)\mapsto(u+a,\zeta+\beta+a\wedge u)$. The horizontal distribution at $1$ is $\zeta=0$, and it is invariant under $G$. Hence the horizontal equation in the chart \eqref{eq:chart} is
+\begin{equation}\label{eq:hor}
+ d\zeta=u\wedge du .
+\end{equation}
+Let $f_1$ be exterior multiplication by $e_1$, and for $j\ge2$ let $f_j$ be the derivation of $\bigwedge^\bullet\CC^n$ with $e_{j-1}\mapsto e_j$ and $e_i\mapsto0$ for $i\ne j-1$. These are the simple lowering operators. They have nonnegative coefficients in the basis $e_I$.
+
+\begin{lemma}\label{lem:orders}
+Let $s$ be a local spinor representative without zeros of a full horizontal map near $x\in C$. Choose the basis so that the first flag is the flag $(P_j(x))$. Put $m_j=\ord_xB_j$ and
+\begin{equation}\label{eq:r}
+ r_i=i+\sum_{j\le i}m_j,\qquad r(I)=\sum_{i\in I}r_i .
+\end{equation}
+Then the coefficient $s_I$ has order exactly $r(I)$ at $x$. In particular $r(\full)=q+\delta_x$.
+\end{lemma}
+\begin{proof}
+Let $z$ be a coordinate at $x$. We have $s=\gamma(z)e_\emptyset$ up to a unit, where $\gamma$ is a curve in the spin group with $\gamma(0)=1$ which is adapted to the flag, so that
+\[
+ \gamma^{-1}\gamma'=\sum_jc_jf_j+\mathfrak b(z),\qquad c_j=\gamma_jz^{m_j}+O(z^{m_j+1}),\quad\gamma_j\ne0 .
+\]
+Here $\mathfrak b(z)$ lies in the Borel subalgebra of the first flag. We expand $\gamma$ in iterated integrals. The coefficient $s_I$ is a sum over words in the letters $f_j$ and $\mathfrak b$ taking $e_\emptyset$ to a multiple of $e_I$. A letter $f_j$ raises $r$ by $1+m_j$ and contributes at least $1+m_j$ to the order of the iterated integral. A letter $\mathfrak b$ does not raise $r$ and contributes at least $1$. So each word contributes order at least $r(I)$, with equality only for words without $\mathfrak b$. In these words the letter $f_j$ occurs $\#\{i\in I:i\ge j\}$ times. Their leading coefficients are positive multiples of the same product of the numbers $\gamma_j$, because the $f_j$ have nonnegative coefficients and the integrals of monomials are positive. There is at least one such word. So the coefficient of $z^{r(I)}$ is nonzero.
+\end{proof}
+
+\begin{lemma}\label{lem:cells}
+In the situation of Lemma~\ref{lem:orders} let $\mathbf B$ be the Borel subgroup fixing the flag $(P_j(x))$. The $\mathbf B$-orbits in $Z$ are cells $Z_I\ni[e_I]$ with $\dim Z_I=w(I)$. For $v\in Z_I$ we have
+\[
+ \ord_x(v,s)=q+\delta_x-r(I).
+\]
+In particular no point of $Z$ is orthogonal to all values of $s$, and $\ord_{y=x}(s(x),s(y))=q+\delta_x$.
+\end{lemma}
+\begin{proof}
+The first statement is the Bruhat decomposition. The tangent space of $Z_I$ at $[e_I]$ is spanned by the vectors obtained from $e_I$ by deleting one or two indices or by replacing an index by a smaller one which is not in $I$. Their number is $|I|+\binom{|I|}2+\sum_{i\in I}(i-1)-\binom{|I|}2=w(I)$. Each such move lowers $r$. So a representative of $v\in Z_I$ has a nonzero coefficient at $e_I$ and otherwise only coefficients at $e_J$ with $r(J)<r(I)$. By Lemma~\ref{lem:orders} the order of $(v,s)$ is $r(I^c)=r(\full)-r(I)$. For $v=s(x)$ we have $I=\emptyset$.
+\end{proof}
+
+\begin{lemma}\label{lem:velocity}
+Let a full horizontal map be given near $x$ in a chart \eqref{eq:chart} by $(u,\zeta)$. Let $k_1<\cdots<k_n$ be the orders at $x$ of the elements of the space spanned by the components of $u'$. Then $k_i=i-1+\sum_{j\le i}\ord_xB_j$. If $u_i$ has order exactly $i$ for all $i$ at a point where the chart is centered, the point is ordinary and its flag is the standard flag of the chart.
+\end{lemma}
+\begin{proof}
+A frame of $P_1$ in the chart is $\Phi=(1_n,u^t,\ast)^t$ up to normalization of coordinates, and by horizontality $\Phi'$ is a column vector times the row $\rho=(u')^t$. So $P_{i+1}$ is the saturation of the common kernel of $\rho,\ldots,\rho^{(i-1)}$. Comparing the orders of the minors of these rows, computed from the $k_j$ and from the $c_j$, gives the formula, see \cite[Section 10.1]{S}. The second statement follows, since the first $i$ Taylor coefficients of $\rho$ then span the first $i$ coordinates.
+\end{proof}
+
+\subsection{Semistability}
+Let the spin group act on $\PP(H^0(L)\otimes\Sp)$.
+
+\begin{lemma}\label{lem:semistable}
+Let $F\in H^0(L)\otimes\Sp$ be nonzero, and pure and horizontal where it does not vanish. Then $[F]$ is semistable if and only if its residual map is full.
+\end{lemma}
+\begin{proof}
+If the residual map is full, $(F(x),F(y))$ is a nonzero section of $L\boxtimes L$ by Lemma~\ref{lem:cells}, and its coefficients are invariants. If it is not full, there is an isotropic vector $e\ne0$ contained in all planes. Let $e^*$ be isotropic with $\langle e,e^*\rangle=1$. The one-parameter group scaling $e$ and $e^*$ inversely in the spin group acts on $\Sp$ with two opposite nonzero weights. All pure spinors whose plane contains $e$ lie in the same weight space. So $[F]$ is unstable.
+\end{proof}
+
+\section{Acquiring base points}\label{sec:acquire}
+In this section $Y\subset\Q_d$ is an irreducible closed subset whose general member has no base points. We bound the codimension in $Y$ of the set of quasimaps with base points at given places.
+
+\begin{lemma}\label{lem:limits}
+Let $p\in C$ and let $\Gamma\subset Y\times Z$ be the closure of the graph of the evaluation at $p$. Let $y\in Y$ have base divisor $A$ and residual map $s$, and suppose $m=\ord_pA\ge1$. Then the set of $v\in Z$ with $(y,v)\in\Gamma$ has dimension at most $m+\delta_p$. If $m=1$ and $\ord_pB_1>0$, its dimension is at most $\delta_p$.
+\end{lemma}
+\begin{proof}
+For a member $F$ of $Y$ without base points $(F(p),F(z))$ vanishes to order at least $q$ at $z=p$, by Lemma~\ref{lem:cells}. Passing to the limit, with $F(p)$ rescaled to converge to $v$, we get $m+\ord_p(v,s)\ge q$. If $v\in Z_I$ for the flag of $s$ at $p$, this means $r(I)\le m+\delta_p$. Since $\dim Z_I=w(I)\le r(I)$, the first claim follows. If $\ord_pB_1>0$, then $r_i\ge i+1$ for all $i$, so $w(I)\le r(I)-1\le\delta_p$ for $I\ne\emptyset$ and $m=1$, and $\dim Z_\emptyset=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:simple}
+Let $y_0\in Y$ and $p\in C$ with $\ord_pA=1$ and $\ord_pB_1=0$ at $y_0$. In a neighborhood of $y_0$ in $Y$ the set of quasimaps with $p$ in the base divisor is defined by two analytic equations.
+\end{lemma}
+\begin{proof}
+Only the restriction of the quasimaps to a small disc around $p$ matters. Other base points play no role. Choose a chart \eqref{eq:chart} centered at the value of the residual map of $y_0$ at $p$, and a coordinate $z$ with $z(p)=0$. For $y$ near $y_0$ the vacuum coefficient of $F$ has a unique simple zero $x=x(y)$ near $p$. On the punctured disc $F$ is a multiple of $(1+u)\wedge\exp(\zeta)$ with
+\[
+ u=\frac v{z-x}+w(z),
+\]
+where $w$ is holomorphic, and $v\in\CC^n$, $w$ and $x$ depend analytically on $y$. By \eqref{eq:hor} the form $u\wedge du$ is exact on the punctured disc. Its residue is $2v\wedge w'(x)$, so $v\wedge w'(x)=0$. At $y_0$ we have $v=0$, $x=0$, and $w'(0)\ne0$ because $\ord_pB_1=0$. So $w'(x)\ne0$ near $y_0$, and $v=\lambda w'(x)$ with an analytic function $\lambda$. We claim that $p$ is a base point of $y$ if and only if $\lambda=0$ and $x=0$. If $p$ is a base point, the vacuum coefficient vanishes there, so $x=0$. As its zero is simple, $u$ is regular and $v=0$. Conversely, if $v=0$, then $u$ and, by \eqref{eq:hor}, also $\zeta$ are regular at $x$. So all coefficients of $F$ vanish at $x$.
+\end{proof}
+
+For $m\ge1$ and a residual map put
+\begin{equation}\label{eq:cost}
+ c=\begin{cases}2&\text{if }m=1,\ \ord_pB_1=0,\\1+\delta_p&\text{if }m=1,\ \ord_pB_1>0,\\1+m+\delta_p&\text{if }m\ge2.\end{cases}
+\end{equation}
+Then $2m+\delta_p-c\ge0$. We call the base point $p$ \emph{good} if $m=1$ and $\delta_p=0$. If $p$ is not good, then
+\begin{equation}\label{eq:notgood}
+ 2m+\delta_p-c\ge1 .
+\end{equation}
+
+\begin{proposition}\label{prop:cost}
+Let $p_1,\ldots,p_k\in C$ be distinct, and let $W$ be a component of the set of $y\in Y$ which have base points at $p_1,\ldots,p_k$. Let $c_i$ be the number \eqref{eq:cost} for $p_i$ at a general point of $W$. Then $\dim W\ge\dim Y-\sum_ic_i$.
+\end{proposition}
+\begin{proof}
+Let $J_1$ be the set of $i$ for which the first case of \eqref{eq:cost} holds at a general point of $W$, and $J_2$ the set of the other $i$. Let $\widetilde Y\subset Y\times Z^{J_2}$ be the closure of the graph of the evaluations at the points $p_i$, $i\in J_2$. The projection $\pi:\widetilde Y\to Y$ is proper and birational. Near a point of $\widetilde Y$ we have $F(p_i)=\tau_iv_i$, where $v_i$ is a nonvanishing representative of the $i$th coordinate and $\tau_i$ is a function. So the condition that $p_i$ is a base point is one equation on $\widetilde Y$ for $i\in J_2$. For $i\in J_1$ it is given by two equations near a general point of $W$, by Lemma~\ref{lem:simple}.
+
+Choose $y\in W$ general. It does not lie on another component of the set in question, nor in the image of a component of $\pi^{-1}(W)$ which does not dominate $W$. As $\pi$ is surjective, some component $\widetilde W$ of $\pi^{-1}(W)$ through a point over $y$ dominates $W$. By the previous paragraph $\dim\widetilde W\ge\dim Y-2|J_1|-|J_2|$. The fiber of $\widetilde W$ over $y$ is contained in the product over $i\in J_2$ of the sets in Lemma~\ref{lem:limits}, so its dimension is at most $\sum_{i\in J_2}(c_i-1)$. Subtracting gives the claim.
+\end{proof}
+
+\section{Recurrent excess}\label{sec:excess}
+By Lemma~\ref{lem:strata}, Lemma~\ref{lem:lower} and Proposition~\ref{prop:exist} below, which is independent of Sections \ref{sec:acquire}--\ref{sec:branch}, the number
+\[
+ E=\limsup_{d\to\infty}\,(\dim\Q_d-e_d)
+\]
+is an integer with $0\le E\le hg$. Fix $d_1>2g-2$ such that $\dim\Q_d\le e_d+E$ for all $d\ge d_1$. A component $Y$ of $\Q_d$ with $d\ge d_1$ is called \emph{maximal} if $\dim Y=e_d+E$. Maximal components exist for infinitely many $d$.
+
+\begin{lemma}\label{lem:generic}
+If $d\ge d_1+hg$, the general member of a maximal component of $\Q_d$ has no base points.
+\end{lemma}
+\begin{proof}
+Let $a$ be the degree of the base divisor of a general member. By Lemma~\ref{lem:strata} $E\le hg-a$, so $d-a\ge d_1$. Hence $\dim Y\le\dim\Q_{d-a}+a\le e_{d-a}+E+a=e_d+E-a$, and $a=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:vanish}
+Let $k\ge1$. If $d$ is sufficiently large, then for every maximal component $Y$ of $\Q_d$ and all distinct $p_1,\ldots,p_k\in C$ there is an element of $Y$ with base points at $p_1,\ldots,p_k$.
+\end{proposition}
+\begin{proof}
+Let $L$ be a general point of the image of $Y$ in $\Pic^d(C)$, and let $T$ be a component of the fiber of $Y$ over $L$ with $\dim T\ge\dim Y-g$. It is invariant under the spin group, which is connected. Let $\overline T$ be its closure in $\PP(H^0(L)\otimes\Sp)$. All elements of $\overline T$ are pure and horizontal where they do not vanish. By Lemma~\ref{lem:semistable} the semistable points of $\overline T$ are the points with full residual map. Since $T$ is closed in the set of all such points of $\PP(H^0(L)\otimes\Sp)$, it is the semistable locus of $\overline T$. Let $T\to T/\!/G$ be the quotient of geometric invariant theory. It is projective.
+
+The map $\Phi:[F]\mapsto[(F(x),F(y))]\in\PP(H^0(L)\otimes H^0(L))$ is given by invariants of degree two which have no common zero on $T$. So it induces a finite morphism on $T/\!/G$, and images of closed invariant subsets of $T$ under $\Phi$ are closed. The fibers of $\Phi$ on $T$ have dimension at most $h$. In fact let $F=\sigma_As$. For every $x_0\in C$ the function $y\mapsto(s(x_0),s(y))$ is not identically zero by Lemma~\ref{lem:cells}. So $A$ is the largest divisor contained in the divisor of $x\mapsto(F(x),F(y))$ for all $y$, and $\Phi([F])$ determines $A$. After division by $\sigma_A(x)\sigma_A(y)$ it determines $(s(x),s(y))$ up to a constant, and then the numbers $\delta_x$, by Lemma~\ref{lem:cells}. This leaves finitely many possibilities for the $B_j$, hence finitely many $G$-orbits by Lemma~\ref{lem:orbits}.
+
+Let $T_j\subset T$ be the set of elements with base points at $p_1,\ldots,p_j$. It is closed and invariant, and it is defined by $j2^n$ linear equations in $F$. If it is nonempty, then
+\[
+ \dim\Phi(T_j)\ge\dim Y-g-h-j2^n .
+\]
+By Lemma~\ref{lem:cells} the condition $F(p)=0$ is equivalent to $(F(p),F(y))=0$ for all $y$. These are $h^0(L)=d+1-g$ linear equations for $\Phi([F])$. Now $\dim Y\ge e_d=2d+n^2(1-g)$. If $d$ is large, the lower bound for $\dim\Phi(T_j)$ exceeds $d+1-g$ for all $j<k$. A closed subset of projective space of dimension at least the number of linear equations meets their zero set. So $T_{j+1}\ne\emptyset$, and by induction $T_k\ne\emptyset$.
+\end{proof}
+
+\begin{proposition}\label{prop:remove}
+If $d$ is sufficiently large and $Y$ is a maximal component of $\Q_d$, there is a maximal component $Y'$ of $\Q_{d-1}$ such that $p+Y'\subset Y$ for all $p\in C$.
+\end{proposition}
+\begin{proof}
+Let $k=hg+1$ and let $p_1,\ldots,p_k$ be distinct. By Proposition~\ref{prop:vanish} there is a component $W$ of the set of elements of $Y$ with base points at $p_1,\ldots,p_k$. We combine Proposition~\ref{prop:cost} with Lemma~\ref{lem:strata} at a general point of $W$ and obtain
+\[
+ \sum_{i=1}^k(2m_i+\delta_i-c_i)\le hg-E .
+\]
+By \eqref{eq:notgood} at most $hg-E$ of the points are not good. So some $p=p_i$ is good. By Lemma~\ref{lem:simple} the set of elements of $Y$ with base point $p$ has a component of dimension at least $e_d+E-2=e_{d-1}+E$. It is of the form $p+Y'$ with $Y'$ closed in $\Q_{d-1}$. Since $d-1\ge d_1$, $Y'$ is a maximal component of $\Q_{d-1}$.
+
+For each maximal component $Y'$ of $\Q_{d-1}$ the set of $p\in C$ with $p+Y'\subset Y$ is closed. We have shown that among any $k$ points of $C$ at least one belongs to one of these finitely many sets. So their union is $C$, and one of them is equal to $C$.
+\end{proof}
+
+\begin{corollary}\label{cor:thick}
+Let $m\ge1$. If $d$ is sufficiently large and $Y$ is a maximal component of $\Q_d$, there is a maximal component $Y_0$ of $\Q_{d-m}$ such that $mp+Y_0\subset Y$ for all $p\in C$. We have $\dim Y=\dim Y_0+2m$.\qed
+\end{corollary}
+
+\section{A weighted rescaling}\label{sec:rescale}
+Fix $m\ge1$, and let $d$, $Y$, $Y_0$ be as in Corollary~\ref{cor:thick}, with $d-m\ge d_1+hg$. For $p\in C$ let $\BB\subset Y$ be the set of quasimaps with base divisor at least $mp$. Since $\BB$ embeds into $\Q_{d-m}$, its dimension is at most $\dim Y_0=\dim Y-2m$, and $mp+Y_0$ is a component of $\BB$. We choose $p$ and then an element $s\in Y_0$ as follows. The general member of $Y_0$ has no base points by Lemma~\ref{lem:generic}, and it has finitely many points which are not ordinary. So the pairs $(p,s)$ for which $p$ is not an ordinary point of $s$ form a set of dimension at most $\dim Y_0$ over the locus of $Y_0$ without base points. Hence for all but finitely many $p\in C$ the point $p$ is ordinary for general $s\in Y_0$. Fix such a $p$. Then let $s\in Y_0$ be general. It has no base points, $p$ is an ordinary point of $s$, and $y_0=mp+s$ is a smooth point of $mp+Y_0$ which lies on no other component of $\BB$. So $\BB$ is a manifold of dimension $\dim Y-2m$ near $y_0$.
+
+Let $z$ be a coordinate at $p$, and use the basis $e_I$ of $\Sp$ for the flag of $s$ at $p$. In a neighborhood $U$ of $y_0$ in $Y$ we represent quasimaps near $p$ by functions $F_I(z)$ which depend analytically on $y\in U$. We write $[z^j]F_I$ for Taylor coefficients.
+
+\begin{lemma}\label{lem:normalize}
+After applying to $F$ an element of $G$ and a scalar which depend analytically on $y\in U$ we have
+\begin{equation}\label{eq:norm}
+ [z^m]F_\emptyset=1,\quad[z^m]F_i=0,\quad[z^{m+j}]F_i=\delta_{ij}\ (1\le j\le i),\quad[z^m]F_{ij}=0\ (i<j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $y_0$ we have $F=z^ms$, and $F_I$ has order exactly $m+w(I)$ by Lemma~\ref{lem:orders}. We first normalize $[z^m]F_\emptyset$ by a scalar. Multiplication by $1+a$, $a\in\CC^n$, replaces $F_i$ by $F_i+a_iF_\emptyset$, and gives $[z^m]F_i=0$. Consider the matrix $M=([z^{m+j}]F_i)_{i,j}$. At $y_0$ it is upper triangular with nonzero diagonal entries. So near $y_0$ there is a unique lower triangular matrix $\ell$ such that $\ell M$ is upper triangular with diagonal entries $1$. We apply $\ell\in\mathrm{GL}_n\subset G$ and correct the scalar. Finally we multiply by $\exp(\beta)$, $\beta\in\bigwedge^2\CC^n$, which replaces $F_{ij}$ by $F_{ij}+\beta_{ij}F_\emptyset$ and does not change $F_\emptyset$ and $F_i$.
+\end{proof}
+
+Let $\ell_I$ be the coefficient of $e_I$ in $(1+u)\wedge\exp(\zeta)$ for $u_i=1$ and $\zeta_{ij}=\frac{j-i}{i+j}$. If $u_i=z^i$, then \eqref{eq:hor} with $\zeta(0)=0$ gives $\zeta_{ij}=\frac{j-i}{i+j}z^{i+j}$. So $\ell_Iz^{w(I)}$ are the coordinates of this map, and $\ell_I\ne0$ by Lemma~\ref{lem:orders}. For $y\in U$ put
+\[
+ a_{Ij}(y)=[z^j]F_I\qquad(0\le j<m+w(I)).
+\]
+
+\begin{lemma}\label{lem:base}
+The common zero set of the functions $a_{Ij}$ in $U$ is $\BB$. Moreover $[z^{m+w(I)}]F_I=\ell_I$ on $\BB$.
+\end{lemma}
+\begin{proof}
+If all $a_{Ij}$ vanish, $F$ is divisible by $z^m$. Conversely let $F=z^mH$. By \eqref{eq:norm} $H_\emptyset(0)=1$ and $H_i=z^i+O(z^{i+1})$. So $H$ is $H_\emptyset$ times the spinor \eqref{eq:chart} with $u_i=z^i+O(z^{i+1})$. Moreover $\zeta_{ij}=H_{ij}/H_\emptyset$ vanishes at $0$. By \eqref{eq:hor} $\zeta_{ij}=\frac{j-i}{i+j}z^{i+j}+O(z^{i+j+1})$. Expanding \eqref{eq:chart} we get $H_I=\ell_Iz^{w(I)}+O(z^{w(I)+1})$.
+\end{proof}
+
+Let $\Delta\subset\CC$ be a small disc with coordinate $\tau$. Let $\CC^\nu$ be the affine space with coordinates $b_{Ij}$, $0\le j<m+w(I)$. Let $\WW\subset U\times\Delta\times\CC^\nu$ be the closure of
+\[
+ \{(y,\tau,b):\ \tau\ne0,\ a_{Ij}(y)=\tau^{m+w(I)-j}b_{Ij}\ \text{for all }I,j\}.
+\]
+This is an analytic set, obtained from the displayed equations by saturation with respect to $\tau$. For $\tau\ne0$ it is a graph over $U\times(\Delta\setminus0)$, so all its components have dimension $\dim Y+1$. Let $\WW_0$ be the fiber over $\tau=0$. All components of $\WW_0$ have dimension $\dim Y$. By Lemma~\ref{lem:base} $\WW_0\subset\BB\times\CC^\nu$. Since $(y_0,\tau,0)\in\WW$ for $\tau\ne0$, we have $(y_0,0)\in\WW_0$.
+
+For $(y,\tau,b)\in\WW$ with $\tau\ne0$ put $F_I^\tau(x)=\tau^{-m-w(I)}F_I(\tau x)$. This is $F(\tau x)$ transformed by a scalar and an element of a torus of $G$. Its Taylor expansion is
+\begin{equation}\label{eq:Ftau}
+ F_I^\tau(x)=\sum_{j<m+w(I)}b_{Ij}x^j+[z^{m+w(I)}]F_I\;x^{m+w(I)}+\sum_{j>m+w(I)}\tau^{j-m-w(I)}[z^j]F_I\;x^j .
+\end{equation}
+So $F^\tau_I$ extends to a holomorphic function on the set of $(y,\tau,b,x)$ with $(y,\tau,b)\in\WW$ and $|\tau x|$ small. At points of $\WW_0$ it is the polynomial
+\begin{equation}\label{eq:P}
+ P_I(x)=\ell_Ix^{m+w(I)}+\sum_{j<m+w(I)}b_{Ij}x^j .
+\end{equation}
+
+\section{The rational model}\label{sec:model}
+Let $\Bm\subset\CC^\nu$ be the set of $b$ such that the polynomials \eqref{eq:P} satisfy the normalization
+\begin{equation}\label{eq:normP}
+ [x^m]P_\emptyset=1,\quad[x^m]P_i=0,\quad[x^{m+j}]P_i=\delta_{ij}\ (1\le j\le i),\quad[x^m]P_{ij}=0\ (i<j),
+\end{equation}
+and define a spinor $P=\sum P_Ie_I$ which is pure and horizontal where it does not vanish. This is a closed algebraic subset of $\CC^\nu$, and
+\begin{equation}\label{eq:W0}
+ \WW_0\subset\BB\times\Bm
+\end{equation}
+because these conditions hold for $F^\tau$ if $\tau\ne0$.
+
+\begin{lemma}\label{lem:atinfty}
+Elements $P$ of $\Bm$ are quasimaps from $\PP^1$ of degree $m+q$ with full residual map. The point $\infty$ is not a base point. It is ordinary, and the flag there is the standard flag opposite to the one of the basis. Conversely every quasimap with these properties is represented, after a unique element of the Borel subgroup $\mathbf B^-$ of the opposite flag and a scalar, by a unique element of $\Bm$.
+\end{lemma}
+\begin{proof}
+We have $\deg P_I=m+w(I)<m+q$ for $I\ne\full$. So the degree is $m+q$ and the value at $\infty$ is $[e_\full]$. In the chart centered at $e_\full$ the coordinates analogous to $u_i$ are, up to sign, $P_{\full\setminus i}/P_\full$ for $1\le i\le n$, which have order exactly $i$ at $\infty$. The derivative maps $c_1,\ldots,c_n$ are therefore defined and nonzero at $\infty$ as in Lemma~\ref{lem:velocity}. This shows that the map is full, that $\infty$ is ordinary, and that the flag is as claimed.
+
+Conversely let $P$ be a quasimap with these properties. By Lemma~\ref{lem:orders} at $\infty$, with $e_I$ and $e_{I^c}$ interchanged, $\deg P_I=m+q-w(I^c)=m+w(I)$. The group $\mathbf B^-$ consists of the products of $1+a$, $\exp(\beta)$ and the lower triangular matrices in $\mathrm{GL}_n$. As in Lemma~\ref{lem:normalize} there is a unique element which, with a unique scalar, achieves \eqref{eq:normP}. Here $([x^{m+j}]P_i)$ is lower triangular with nonzero diagonal entries, and it is transformed to the identity. Then $P_i/P_\emptyset=x^i+O(x^{i-1})$, and \eqref{eq:hor} gives the leading terms $\frac{j-i}{i+j}x^{i+j}$ of $\zeta_{ij}$. So the leading coefficient of $P_I$ is $\ell_I$.
+\end{proof}
+
+\begin{lemma}\label{lem:Bm}
+The set $\Bm^\circ\subset\Bm$ of elements without base points is open, nonempty and irreducible of dimension $2m$. The complement $\Bm\setminus\Bm^\circ$ has dimension less than $2m$. For $l\ge1$ the set of $P\in\Bm^\circ$ with $\ord_0B_1\ge l$ has dimension at most $2m-nl$.
+\end{lemma}
+\begin{proof}
+Let $\RRR$ be the space of quasimaps from $\PP^1$ of degree $m+q$ with full residual map for which $\infty$ is an ordinary point and not a base point. Let $\RRR_\infty\subset\RRR$ be the subset where the flag at $\infty$ is the opposite standard flag. Since $G$ acts transitively on complete isotropic flags with stabilizer $\mathbf B^-$, the map $G\times\RRR_\infty\to\RRR$ is a principal $\mathbf B^-$-bundle. By Lemma~\ref{lem:atinfty} $\RRR_\infty\cong\mathbf B^-\times\Bm$. We have $\dim\mathbf B^-=2q$ and $\dim G/\mathbf B^-=n^2$. Hence a $G$-invariant subset of $\RRR$ has dimension $n^2+2q=h$ more than the corresponding subset of $\Bm$. If the subset of $\RRR$ is irreducible, so is the total space of the principal bundle over it, because $\mathbf B^-$ is connected. Then the corresponding subset of $\Bm$ is irreducible, as the image of a projection.
+
+The subset of $\RRR$ of elements without base points is open in the space of all full horizontal maps $\PP^1\to Z$ of degree $m+q$. This space is irreducible of dimension $2(m+q)+n^2=h+2m$ by \cite[Theorems A and B]{S}. The subset is nonempty, since every full map has an ordinary point which can be moved to $\infty$. This proves the first statement. By Lemma~\ref{lem:strata} with $g=0$, where $e_{m+q}=h+2m$, the elements of $\RRR$ with base divisor of degree $a>0$ form a set of dimension at most $h+2m-a$. Those without base points and with $\ord_0B_1\ge l$ satisfy $\delta_0\ge nl$ and form a set of dimension at most $h+2m-nl$.
+\end{proof}
+
+\begin{proposition}\label{prop:central}
+After shrinking $U$ we have $\BB\times\Bm^\circ\subset\WW_0$.
+\end{proposition}
+\begin{proof}
+Shrink $U$ so that $\BB\cap U$ is a connected manifold of dimension $\dim Y-2m$. By \eqref{eq:W0} $\WW_0$ is a closed analytic subset of $\BB\times\Bm$. It is nonempty, and all its components have dimension $\dim Y=\dim\BB+2m$. By Lemma~\ref{lem:Bm} $\BB\times(\Bm\setminus\Bm^\circ)$ has smaller dimension. So $\WW_0\cap(\BB\times\Bm^\circ)$ is a nonempty closed analytic subset of $\BB\times\Bm^\circ$ of full dimension. Since $\Bm^\circ$ is an irreducible variety, its smooth locus is connected and dense, and $\BB\times\Bm^\circ$ is an irreducible analytic space. A closed analytic subset of full dimension is the whole space.
+\end{proof}
+
+\section{Maps with a strong branch point}\label{sec:branch}
+\begin{proposition}\label{prop:branch}
+Let $l\ge1$. If $d$ is sufficiently large and $Y$ is a maximal component of $\Q_d$, there are $p\in C$ and a locally closed subset $\Theta\subset Y$ with $\dim\Theta\ge\dim Y-nl$ which consists of full horizontal maps without base points such that $\ord_pB_1\ge l$.
+\end{proposition}
+\begin{proof}
+We use the constructions of Sections \ref{sec:rescale} and \ref{sec:model} with $m=nl$. Consider the rational map given in the chart \eqref{eq:chart} by
+\[
+ u_i=x^{l+i},\qquad\zeta_{ij}=\frac{j-i}{2l+i+j}\,x^{2l+i+j}.
+\]
+It is horizontal. By Lemma~\ref{lem:velocity} it is full with $\ord_0B_1=l$ and $\ord_0B_j=0$ for $j>1$. By Lemma~\ref{lem:orders} its coordinates are nonzero multiples of $x^{w(I)+l|I|}$. The vacuum coordinate is $1$, so there are no base points, and the degree is $q+nl=q+m$. We move an ordinary point to $\infty$ by an automorphism of $\PP^1$ fixing $0$ and apply an element of $G$. By Lemma~\ref{lem:atinfty} we obtain $P^*\in\Bm^\circ$ with $\ord_0B_1\ge l$. By Proposition~\ref{prop:central} $\omega=(y_0,0,P^*)$ is a point of $\WW$.
+
+For points of $\WW$ near $\omega$ the spinor $F^\tau$ does not vanish at $x=0$, and near $x=0$ we can describe it by a chart \eqref{eq:chart} centered at $P^*(0)$. The condition $\ord_0B_1\ge l$ means that the first $l$ Taylor coefficients of the $n$ components of $u'$ vanish. Let $\WW'\subset\WW$ be the subset near $\omega$ defined by these $nl$ equations. All its components through $\omega$ have dimension at least $\dim Y+1-nl$. On the other hand $\WW'\cap\WW_0$ is contained in the product of $\BB$ with the last set in Lemma~\ref{lem:Bm}, and has dimension at most $\dim\BB+2m-nl=\dim Y-nl$. So $\WW'\setminus\WW_0$ has dimension at least $\dim Y+1-nl$, and it has points arbitrarily close to $\omega$. The projection $\WW'\setminus\WW_0\to Y$ has fibers of dimension at most one, because $b$ is determined by $y$ and $\tau$. Its image thus has dimension at least $\dim Y-nl$. The elements $y$ of the image satisfy $\ord_pB_1\ge l$, as $F^\tau(x)$ and $F(\tau x)$ differ by an element of $G$ and a scalar.
+
+It remains to show that elements $y$ obtained from points close to $\omega$ have no base points. Outside a fixed small disc $|z|<\varepsilon$ this holds because $F$ is close to $z^ms$. In the disc consider $F_\emptyset$. By \eqref{eq:Ftau} and \eqref{eq:norm}
+\[
+ F_\emptyset^\tau(x)=x^m(1+O(|\tau x|))+\sum_{j<m}b_{\emptyset j}x^j ,
+\]
+with $b$ bounded. So there is $R$, independent of $\tau$, such that $F^\tau_\emptyset$ has no zeros for $R\le|x|\le\varepsilon/|\tau|$, if $\varepsilon$ is small. For $|x|\le R$ the spinor $F^\tau$ is uniformly close to $P^*$, which has no zeros. The set of maps with $\ord_pB_1\ge l$ in $Y\cap\X_d$ is algebraic. We have shown that it has dimension at least $\dim Y-nl$, and we take it for $\Theta$.
+\end{proof}
+
+\section{An interpolation criterion}\label{sec:criterion}
+For an effective divisor $S$ let $S_\red$ be its support with multiplicity one. For a full horizontal map define
+\begin{equation}\label{eq:S}
+ S_1=0,\qquad S_{i+1}=S_i+B_i+(S_i+B_i)_\red,\qquad L_i=G_{i-1}G_i .
+\end{equation}
+
+\begin{proposition}\label{prop:criterion}
+Suppose that a full horizontal map of degree $d$ satisfies
+\begin{equation}\label{eq:crit}
+ \deg L_i-\deg S_i>2g-2\ (1\le i\le n),\qquad\deg(G_{i-1}G_j)>2g-2\ (1\le i\le j\le n).
+\end{equation}
+Then $H^1(A_1)=0$, the linearized horizontal equation $H^0(A_1)\to H^0(F_1)$ is surjective, and $\X_d$ is smooth of dimension $e_d$ at this map.
+\end{proposition}
+\begin{proof}
+We use the filtration of \cite[Section 3]{S}. The linearization is $H^0$ of the first-order operator
+\[
+ (D_1v)(s,t)=\langle\partial(vs),t\rangle+\langle\partial s,vt\rangle,\qquad v:P_1\to V/P_1,\ s,t\in P_1 .
+\]
+Put $A_i=\bigwedge^2P_{i-1}^*$ for $2\le i\le n$ and $F_i=K\otimes\bigwedge^2P_i^*$ for $1\le i\le n$, so $F_n=0$ and $A_n=L_n$. Restriction gives surjections $A_i\to A_{i+1}$, $F_i\to F_{i+1}$, starting with \eqref{eq:A1}, with kernels
+\[
+ H_i=G_{i-1}\otimes P_i^*,\qquad M_i=KG_i\otimes P_{i+1}^* .
+\]
+If $s,t\in P_2$, then with $\alpha(s,t)=\langle vs,t\rangle$ we have $(D_1v)(s,t)=\partial(\alpha(s,t))-\alpha(\partial s,t)-\alpha(s,\partial t)$. It follows that $D_1$ induces operators $D_i:A_i\to F_i$. On $H_i$ the operator $D_i$ is linear over $\OO_C$. It is the restriction $H_i\to G_{i-1}\otimes P_{i+1}^*$ followed by multiplication by $\pm c_i$. So there are exact sequences
+\begin{equation}\label{eq:HLM}
+ 0\to L_i\to H_i\xrightarrow{D_i}M_i(-B_i)\to0\qquad(1\le i<n).
+\end{equation}
+
+The bundle $H_i$ has a filtration with quotients $G_{i-1}G_j$, $j\ge i$. By \eqref{eq:crit} $H^1(H_i)=0$ for all $i$, and then $H^1(A_i)=0$ for all $i$. In particular $H^1(A_1)=0$. Moreover $H^1(L_i)=0$ and $H^1(L_i(-S_i))=0$.
+
+Let $\eta_1\in H^0(F_1)$ have images $\eta_i\in H^0(F_i)$. Near the points of $S_n$ choose local solutions $h_1$ of $D_1h_1=\eta_1$. They exist since the symbol of $D_1$ is the projection to a local direct summand. Let $h_i$ be the image of $h_1$ in $A_i$. By descending induction we construct $u_i\in H^0(A_i)$ with $D_iu_i=\eta_i$ and $u_i\equiv h_i$ modulo $S_i$. For $i=n$ this is possible because $H^1(L_n(-S_n))=0$. Given $u_{i+1}$, lift it to $v\in H^0(A_i)$. Near a point of $S_i+B_i$ let $v'$ be a lift with $v'\equiv h_i$ modulo $S_{i+1}$. Then $\eta_i-D_iv'=D_i(h_i-v')$ is a section of $M_i$ which vanishes along $S_i+B_i$, since $D_i$ lowers the order of vanishing by at most one. By \eqref{eq:HLM} we can add to $v'$ a section of $H_i(-S_i)$ to obtain a local solution $w$ of $D_iw=\eta_i$ with $w\equiv h_i$ modulo $S_i$ which lifts $u_{i+1}$. At other points $c_i$ is invertible and local solutions lifting $u_{i+1}$ exist as well. Hence $\eta_i-D_iv$ is a global section of $M_i(-B_i)$. Since $H^1(L_i)=0$, we can correct $v$ by a section of $H_i$ such that $D_iv=\eta_i$. Then $v-w$ is a local section of $L_i$. Since $H^1(L_i(-S_i))=0$, we can subtract a global section of $L_i$ from $v$ such that $v\equiv w\equiv h_i$ modulo $S_i$. This is $u_i$. The section $u_1$ shows surjectivity.
+
+Since $H^1(A_1)=0$, the space of all maps $C\to Z$ is smooth of dimension $\chi(A_1)$ at the given map. By the proof of Lemma~\ref{lem:lower} $\X_d$ is locally the zero scheme of a section of a vector bundle of rank $\chi(F_1)$ with surjective differential.
+\end{proof}
+
+\section{Proof of purity}\label{sec:end}
+We prove that $E=0$. Put $\kappa=hg+(n-1)(1+hg)$ and choose an integer $l$, depending only on $n$ and $g$, with
+\begin{equation}\label{eq:l}
+ l>\kappa+2n\,|2g-2| .
+\end{equation}
+Choose $d$ such that $\Q_d$ has a maximal component $Y$ and Proposition~\ref{prop:branch} applies to $Y$ and $l$. Let $p$ and $\Theta$ be as in that proposition, and consider a general element of a component of $\Theta$ of maximal dimension. Put $\mu_j=\ord_pB_j$, so $\mu_1\ge l$. Let $\ell$ be the number of points $x\ne p$ with $\delta_x>0$. By Lemma~\ref{lem:strata}
+\[
+ e_d+E-nl\le\dim\Theta\le h+\ell .
+\]
+Since $h+D_d=e_d+hg$ and $D_d=\delta_p+\sum_{x\ne p}\delta_x$, this gives
+\begin{equation}\label{eq:defect}
+ (\delta_p-nl)+\sum_{x\ne p,\ \delta_x>0}(\delta_x-1)\le hg-E .
+\end{equation}
+All terms on the left are nonnegative. For the first one we have
+\[
+ \delta_p-nl=n(\mu_1-l)+\sum_{j=2}^n(n+1-j)\mu_j\ \ge\ \sum_{j<n}\mu_j-l .
+\]
+If $x\ne p$ lies in the support of some $B_j$ with $j<n$, then $\beta_x=\sum_{j<n}\ord_xB_j\ge1$. The weights $n+1-j$ with $j<n$ are at least $2$, and $\delta_x-1\ge2\beta_x-1\ge\beta_x\ge1$. So \eqref{eq:defect} implies
+\[
+ \sum_{j<n}b_j\le l+hg,\qquad\#\bigcup_{j<n}\operatorname{supp}B_j\le1+hg .
+\]
+By \eqref{eq:S} the divisors $S_1,\ldots,S_n$ are supported in this union, and each step adds at most $b_i+1+hg$ to the degree. Therefore $\deg S_i\le l+\kappa$ for all $i$. On the other hand $b_1\ge\mu_1\ge l$, and \eqref{eq:deg} gives $a_j\ge l-j(2g-2)$ for $j\ge1$. For $2\le i\le j\le n$ we get
+\[
+ \deg(G_{i-1}G_j)\ge2l-(i-1+j)(2g-2),
+\]
+and $\deg(G_0G_j)=a_j\ge l-j(2g-2)$. By \eqref{eq:l} all conditions \eqref{eq:crit} hold. For $i=1$ we use $S_1=0$, and for $i\ge2$ we use $\deg L_i-\deg S_i\ge l-\kappa-(2i-1)(2g-2)$.
+
+By Proposition~\ref{prop:criterion} $\X_d$ has dimension $e_d$ at the given element. The element lies in $Y$, and $Y\cap\X_d$ is a nonempty open subset of $Y$, of dimension $e_d+E$. Hence $E=0$.
+
+It follows that $\dim\X_d\le\dim\Q_d\le e_d$ for $d\ge d_1$. By Lemma~\ref{lem:lower} every component of $\X_d$ has dimension exactly $e_d$. Together with Proposition~\ref{prop:exist} this proves Theorem~\ref{th:main}.\qed
+
+\section{Existence in all large degrees}\label{sec:exist}
+\begin{proposition}\label{prop:exist}
+$\X_d\ne\emptyset$ for all sufficiently large $d$.
+\end{proposition}
+
+We start with a map of degree divisible by $q$ and then add up to $q-1$ simple poles.
+
+\subsection{Coverings}
+For every large $k$ there is a holomorphic map $f:C\to\PP^1$ of degree $k$ with only simple ramification. For instance one can take a general pencil in a line bundle of degree $k$ which generates jets of order two. Compose it with the rational curve given by $u_i=x^i$, $\zeta_{ij}=\frac{j-i}{i+j}x^{i+j}$. This curve is full of degree $q$ and has no ramification, since the number \eqref{eq:deg} is zero for $g=0$ and degree $q$. Let $\psi:C\to Z$ be the composition. It has degree $kq$. The bundles $P_i$ are pulled back, so $a_i=2ki$ and $B_i=B$ for all $i$, where $B$ is the reduced ramification divisor of $f$, of degree $2k+2g-2$. By \eqref{eq:S} $S_i=2(i-1)B$, and
+\[
+ \deg L_i-\deg S_i=2k(2i-1)-2(i-1)(2k+2g-2)=2k-4(i-1)(g-1).
+\]
+For $k$ large the conditions \eqref{eq:crit} hold for $\psi$.
+
+\subsection{Inserting poles}
+Let $0\le r<q$ and let $p_1,\ldots,p_r\in C$ be ordinary points of $\psi$. Choose disjoint coordinate discs $D_\nu=\{|z|<1\}$ around the $p_\nu$ such that $\psi(\overline D_\nu)$ lies in a chart \eqref{eq:chart}. Let $D'_\nu=\{\frac12<|z|<1\}$ and $C_0=C\setminus\bigcup\{|z|\le\frac12\}$.
+
+Consider a holomorphic map $D_\nu\to Z$, not necessarily horizontal, given by $(w,\zeta)$ in the chart. For $\varepsilon\in\CC$ put $v=\varepsilon w'(0)$ and
+\begin{equation}\label{eq:T}
+ T_\varepsilon(w,\zeta)=\Big(w+\frac vz,\ \zeta+\frac{w\wedge v}z+v\wedge\gamma\Big),\qquad\gamma(z)=2\int_0^z\frac{w'(t)-w'(0)}t\,dt .
+\end{equation}
+This is a holomorphic map on $D_\nu\setminus0$.
+
+\begin{lemma}\label{lem:pole}
+\begin{enumerate}
+\item With $(u,\tilde\zeta)=T_\varepsilon(w,\zeta)$ we have $d\tilde\zeta-u\wedge du=d\zeta-w\wedge dw$.
+\item The spinor $z(1+u)\wedge\exp(\tilde\zeta)$ is holomorphic on $D_\nu$. If $\varepsilon w'(0)\ne0$, it has no zeros. So $T_\varepsilon(w,\zeta)$ extends to a holomorphic map $D_\nu\to Z$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have
+\[
+ u\wedge du-w\wedge dw=w\wedge d\Big(\frac vz\Big)+\frac vz\wedge dw=d\Big(\frac{w\wedge v}z\Big)+\frac{2v\wedge w'}z\,dz ,
+\]
+and $v\wedge w'(0)=0$. This proves (1). For (2) write $\tilde\zeta=\zeta+v\wedge\theta$ with $\theta=\gamma-w/z$, which has at most a simple pole. Since $v\wedge v=0$,
+\[
+ (1+u)\wedge\exp(\tilde\zeta)=\exp(\zeta)\wedge\Big(1+w+\frac vz+(1+w)\wedge v\wedge\theta\Big).
+\]
+This has at most a simple pole. Outside $z=0$ the vacuum coefficient $z$ is not zero. At $z=0$ the component in $\CC^n$ of $z$ times this spinor is $v\ne0$.
+\end{proof}
+
+\subsection{Gluing}
+Fix $\alpha\in(0,1)$ and use holomorphic maps and sections of class $C^{2,\alpha}$ up to the boundary. The holomorphic maps $\overline C_0\to Z$ of this class form a complex Banach manifold whose tangent space at $\psi$ is the space of holomorphic sections of $A_1$ of the same class \cite{Fo}. The maps from $\overline D_\nu$ into the chart form an open subset of a Banach space. Consider pairs of a map $\psi_0$ on $C_0$ and maps $\psi_\nu$ on the $D_\nu$, close to the restrictions of $\psi$, together with small $\varepsilon\in\CC$. We look for solutions of
+\begin{equation}\label{eq:match}
+ \psi_0=T_\varepsilon(\psi_\nu)\quad\text{on }D'_\nu\qquad(1\le\nu\le r).
+\end{equation}
+In the charts the difference of the two sides is an analytic function of $(\psi_0,(\psi_\nu),\varepsilon)$ with values in a Banach space of holomorphic functions on the annuli. Note that $\varepsilon\mapsto T_\varepsilon$ is analytic in the $C^{2,\alpha}$ topology on the annuli, and $T_0$ is the identity. The derivative at $\psi$, $\varepsilon=0$ with respect to the maps is
+\[
+ \Gamma(\overline C_0,A_1)\oplus\bigoplus_\nu\Gamma(\overline D_\nu,A_1)\to\bigoplus_\nu\Gamma(\overline{D'_\nu},A_1),\qquad(\xi_0,\xi_\nu)\mapsto\xi_0-\xi_\nu .
+\]
+It is surjective with a bounded right inverse. To see this, write a section on the annuli as a difference of smooth sections using a cutoff function. The resulting $\bar\partial$-errors are smooth forms on $C$ supported in the interior of the annuli. They are removed by a bounded solution operator for $\bar\partial$ on $A_1$, which exists because $H^1(A_1)=0$. The kernel is $H^0(A_1)$. By the implicit function theorem the solutions of \eqref{eq:match} near $\psi$ form an analytic family parametrized by $(t,\varepsilon)$ in a neighborhood of $0$ in $H^0(A_1)\times\CC$.
+
+For $\varepsilon\ne0$ a solution defines a holomorphic map $\Psi_{t,\varepsilon}:C\to Z$, equal to $\psi_0$ on $C_0$ and to $T_\varepsilon(\psi_\nu)$ on $D_\nu$. We have $w'(0)\ne0$ for all maps $\psi_\nu$ considered, as the $p_\nu$ are ordinary for $\psi$. So Lemma~\ref{lem:pole} applies.
+
+\subsection{Horizontality}
+In the chart \eqref{eq:chart} the form $d\zeta-u\wedge du$ is the horizontal defect $\langle\partial s,t\rangle$ expressed in the trivialization of $\bigwedge^2P_1^*$ over the chart which is invariant under the unipotent group. For each $(t,\varepsilon)$ define a vector bundle $\mathcal F_{t,\varepsilon}$ on $C$ as follows. On $C_0$ it is $K\otimes\bigwedge^2P_1^*$ for the map $\psi_0$, on $D_\nu$ it is $K\otimes\bigwedge^2\CC^n$, and on $D'_\nu$ the two are identified by the trivialization over the chart along $\psi_0=T_\varepsilon(\psi_\nu)$. For $\varepsilon\ne0$ this is in general not the bundle $F_1$ of $\Psi_{t,\varepsilon}$, because the trivialization is singular at $p_\nu$. By Lemma~\ref{lem:pole}(1) the defect of $\psi_0$ on $C_0$ and the forms $d\zeta-w\wedge dw$ of the maps $\psi_\nu$ on $D_\nu$ agree on $D'_\nu$. They define a section $\Omega_{t,\varepsilon}\in H^0(\mathcal F_{t,\varepsilon})$. If it vanishes, $\Psi_{t,\varepsilon}$ is horizontal on $C_0$, hence everywhere.
+
+The bundles $\mathcal F_{t,\varepsilon}$ form an analytic family with $\mathcal F_{0,0}=F_1$. Since $H^1(F_1)=0$ for $\psi$, the spaces $H^0(\mathcal F_{t,\varepsilon})$ form a vector bundle near $(0,0)$, and $\Omega$ is an analytic section of it. At $(0,0)$ it vanishes, and its derivative in the direction of $t$ is the linearized horizontal equation $H^0(A_1)\to H^0(F_1)$ at $\psi$. By Proposition~\ref{prop:criterion} it is surjective. By the implicit function theorem there is for each small $\varepsilon$ a small $t$ with $\Omega_{t,\varepsilon}=0$.
+
+\subsection{Degree and fullness}
+Take such a solution with $\varepsilon\ne0$. The bundle $P_1$ of $\psi$ has no common vector over $C_0$. So there are finitely many points of $C_0$ whose planes have intersection zero. This remains true for maps close to $\psi$ on $\overline C_0$, and $\Psi_{t,\varepsilon}$ is full. The pullback of the tautological line bundle $\OO(-1)$ of $\PP(\Sp)$ by $\Psi_{t,\varepsilon}$ is generated on $D_\nu$ by $z(1+u)\wedge\exp(\tilde\zeta)$, while for $\psi$ it is generated by $(1+u)\wedge\exp(\zeta)$. The transition functions on the annuli therefore differ from those for $\psi$ by the factor $z$ and a function close to $1$. Hence each pole raises the degree by one, and $\Psi_{t,\varepsilon}$ has degree $kq+r$. Every sufficiently large integer is of this form. This proves Proposition~\ref{prop:exist}.\qed
+
+\subsection*{Disclosure}
+OpenAI Codex found the argument and drafted a first version. Anthropic's Claude checked the argument, supplied details and prepared this version. The paper has not been reviewed by an independent human expert.
+
+\begin{thebibliography}{99}
+\bibitem{C} R. Caniato, High-dimensional families of minimal surfaces of arbitrary genus in round spheres, preprint (2026), \href{https://arxiv.org/abs/2609.09016}{arXiv:2609.09016}.
+\bibitem{CM} Q.-S. Chi and X. Mo, The moduli space of branched superminimal surfaces of a fixed degree, genus and conformal structure in the four-sphere, Osaka J. Math. 33 (1996), 669--696.
+\bibitem{F} L. Fern\'andez, The dimension and structure of the space of harmonic 2-spheres in the $m$-sphere, Ann. of Math. 175 (2012), 1093--1125.
+\bibitem{F03} L. Fern\'andez, On the moduli space of superminimal surfaces in spheres, Int. J. Math. Math. Sci. 2003, no. 44, 2803--2827.
+\bibitem{Fo} F. Forstneri\v{c}, Manifolds of holomorphic mappings from strongly pseudoconvex domains, Asian J. Math. 11 (2007), 113--126.
+\bibitem{Lo} B. Loo, The space of harmonic maps of $S^2$ into $S^4$, Trans. Amer. Math. Soc. 313 (1989), 81--102.
+\bibitem{LMV} K. Lu, E. Mukhin and A. Varchenko, Self-dual Grassmannian, Wronski map, and representations of $\mathfrak{gl}_N$, $\mathfrak{sp}_{2r}$, $\mathfrak{so}_{2r+1}$, \href{https://arxiv.org/abs/1705.02048}{arXiv:1705.02048}.
+\bibitem{M} A. Maeda, Pure dimension of spaces of superminimal surfaces of high degree in the four-sphere, preprint (2026), \href{https://doi.org/10.5281/zenodo.25519299}{doi:10.5281/zenodo.25519299}.
+\bibitem{S} A. Maeda, The space of full harmonic two-spheres in an even-dimensional sphere, preprint (2026), \href{https://doi.org/10.5281/zenodo.25529759}{doi:10.5281/zenodo.25529759}.
+\bibitem{Ve} J.-L. Verdier, Applications harmoniques de $S^2$ dans $S^4$, in: Geometry today (Rome, 1984), Progr. Math. 60, Birkh\"auser, 1985, 267--282.
+\end{thebibliography}
+\end{document}
