@@ -49,9 +49,17 @@ For fixed $C$ and $n$ there is $d_0$ such that for every $d\ge d_0$ the space $\
 
 The space of linearly full branched superminimal immersions $C\to S^{2n}$ of degree $d$ consists of two copies of $\X_d$ \cite[Section 1.5]{C}. Theorem~\ref{th:main} is therefore equivalent to \cite[Conjecture 1.2]{C}. 
 
-The question has a longer history. For $g=0$ Bolton and Woodward conjectured that the dimension is $2d+n^2$, and Fern\'andez \cite{F} proved this for all $d$. For $n=2$ and arbitrary genus Chi and Mo \cite{CM} bounded the dimension and conjectured its value for large $d$. We gave a proof with the explicit bound $d\ge164g$ for $g\ge1$ in \cite{M}. Fern\'andez \cite[Theorem 4.1]{F03} proved that full superminimal surfaces of arbitrarily large degree exist for all $C$ and $n$. Caniato \cite[Theorem 1.1]{C} constructed smooth families of dimension $e_d$ for all $C$ and $n$ and an unbounded sequence of degrees.
+The question has a longer history. For $g=0$ Bolton and Woodward conjectured that the dimension is $2d+n^2$, and Fern\'andez \cite{F} proved this for all $d$. For $n=2$ and arbitrary genus Chi and Mo \cite{CM} bounded the dimension and conjectured its value for large $d$. We gave a proof with the explicit bound $d\ge100g-3$ for $g\ge1$ in \cite{M}. Fern\'andez \cite[Theorem 4.1]{F03} proved that full superminimal surfaces of arbitrarily large degree exist for all $C$ and $n$. Caniato \cite[Theorem 1.1]{C} constructed smooth families of dimension $e_d$ for all $C$ and $n$ and an unbounded sequence of degrees.
 
 The theorem gives no explicit value for $d_0$. It does not say that $\X_d$ is smooth, reduced as a scheme, or irreducible.
+
+\begin{remark}\label{rem:low}
+For $g\ge2$ the number $d_0$ cannot be chosen independently of $C$. Put $q=n(n+1)/2$ and let $\pi:C\to\PP^1$ be a holomorphic map of degree $e\ge2$. For $k\ge q$ the space of full horizontal maps $f:\PP^1\to Z$ of degree $k$ is nonempty of pure dimension $2k+n^2$ \cite[Theorems A and B]{S}. The map $f\mapsto f\circ\pi$ is injective, and $f\circ\pi$ is again full and horizontal, of degree $ek$. So $\X_{ek}$ has a component of dimension at least $2k+n^2$. This is larger than $e_{ek}$ if and only if $2k(e-1)<n^2g$. Hence the dimension formula fails in every degree $d$ divisible by $e$ with
+\begin{equation}\label{eq:low}
+ \frac{n(n+1)}2\,e\le d<\frac{n^2ge}{2(e-1)} .
+\end{equation}
+For hyperelliptic $C$ and $e=2$ these are the even degrees with $n(n+1)\le d<n^2g$, and therefore $d_0\ge n^2g-1$. In general let $\gamma$ be the gonality of $C$, so that $\gamma\le(g+3)/2$ by Brill--Noether theory. The degree $d=q\gamma$ satisfies \eqref{eq:low} with $e=\gamma$ if and only if $(n+1)(\gamma-1)<ng$. This holds for all $C$ of genus $g\ge2$ if $n\ge3$, and for all $C$ of genus $g\ge4$ if $n=2$. For $n=2$ pullbacks along hyperelliptic coverings were used by Chi and Mo \cite[Section 4]{CM}, and the remark is contained in \cite{M}.
+\end{remark}
 
 \subsection{Outline}
 Every component of $\X_d$ has dimension at least $e_d$, and at most $e_d+hg$ with $h=\dim\mathrm{SO}_{2n+1}$. Let $\Q_d\supset\X_d$ be the space obtained by allowing the spinor coordinates of a map to have common zeros, called base points. Let $E$ be the upper limit of $\dim\Q_d-e_d$ for $d\to\infty$. We have to show $E=0$.
@@ -59,7 +67,7 @@ Every component of $\X_d$ has dimension at least $e_d$, and at most $e_d+hg$ wit
 In Sections~\ref{sec:acquire} and \ref{sec:excess} we show that a component $Y$ of $\Q_d$ of dimension $e_d+E$ contains $p+Y'$ for a component $Y'$ of $\Q_{d-1}$ of dimension $e_{d-1}+E$ and all $p\in C$. By iteration $Y$ contains $mp+Y_0$ for any fixed $m$, if $d$ is large. In Sections~\ref{sec:rescale} and \ref{sec:model} we rescale $Y$ near a general point of $mp+Y_0$. The limits are rational curves in $Z$. A dimension count, together with the irreducibility of the space of full rational horizontal curves, shows that all rational curves of a certain type occur. We choose one with a branch point of high order $l$ and conclude in Section~\ref{sec:branch} that $Y$ contains many maps with such a branch point. The remaining ramification of these maps is bounded in terms of $n$ and $g$. In Sections~\ref{sec:criterion} and \ref{sec:end} we show by interpolation that $\X_d$ is smooth of dimension $e_d$ at such a map. So $E=0$. Existence in all large degrees is shown in Section~\ref{sec:exist}.
 
 \subsection{Dependence on other work}
-From the companion paper \cite{S} we use the dimension and the irreducibility of the space of full horizontal rational curves of given degree in $Z$, \cite[Theorems A and B]{S}. They are used only in Lemma~\ref{lem:Bm}. The dimension is also due to Fern\'andez \cite{F}. The irreducibility rests on a theorem of Lu, Mukhin and Varchenko \cite{LMV} on Gaudin models. For $n=2$ it is due to Verdier \cite{Ve} and Loo \cite{Lo}. We also use two local computations from \cite{S}, which do not depend on the genus: the filtration of the linearized equation in \cite[Section 3]{S} and the formula for vanishing orders in \cite[Section 10.1]{S}.
+From the companion paper \cite{S} we use the dimension and the irreducibility of the space of full horizontal rational curves of given degree in $Z$, \cite[Theorems A and B]{S}. In the proof of Theorem~\ref{th:main} they are used only in Lemma~\ref{lem:Bm}. The dimension is also due to Fern\'andez \cite{F}. The irreducibility rests on a theorem of Lu, Mukhin and Varchenko \cite{LMV} on Gaudin models. For $n=2$ it is due to Verdier \cite{Ve} and Loo \cite{Lo}. We also use two local computations from \cite{S}, which do not depend on the genus: the filtration of the linearized equation in \cite[Section 3]{S} and the formula for vanishing orders in \cite[Section 10.1]{S}.
 
 \section{Full horizontal maps}\label{sec:flag}
 \subsection{Notation}
@@ -498,7 +506,7 @@ The bundles $\mathcal F_{t,\varepsilon}$ form an analytic family with $\mathcal 
 Take such a solution with $\varepsilon\ne0$. The bundle $P_1$ of $\psi$ has no common vector over $C_0$. So there are finitely many points of $C_0$ whose planes have intersection zero. This remains true for maps close to $\psi$ on $\overline C_0$, and $\Psi_{t,\varepsilon}$ is full. The pullback of the tautological line bundle $\OO(-1)$ of $\PP(\Sp)$ by $\Psi_{t,\varepsilon}$ is generated on $D_\nu$ by $z(1+u)\wedge\exp(\tilde\zeta)$, while for $\psi$ it is generated by $(1+u)\wedge\exp(\zeta)$. The transition functions on the annuli therefore differ from those for $\psi$ by the factor $z$ and a function close to $1$. Hence each pole raises the degree by one, and $\Psi_{t,\varepsilon}$ has degree $kq+r$. Every sufficiently large integer is of this form. This proves Proposition~\ref{prop:exist}.\qed
 
 \subsection*{Disclosure}
-OpenAI Codex found the argument and drafted a first version. Anthropic's Claude checked the argument, supplied details and prepared this version. The paper has not been reviewed by an independent human expert.
+OpenAI Codex found the argument and drafted a first version. Anthropic's Claude checked the argument, supplied details and prepared this version. Remark~\ref{rem:low} was added by Claude in version 1.1. The paper has not been reviewed by an independent human expert.
 
 \begin{thebibliography}{99}
 \bibitem{C} R. Caniato, High-dimensional families of minimal surfaces of arbitrary genus in round spheres, preprint (2026), \href{https://arxiv.org/abs/2609.09016}{arXiv:2609.09016}.
@@ -508,7 +516,7 @@ OpenAI Codex found the argument and drafted a first version. Anthropic's Claude 
 \bibitem{Fo} F. Forstneri\v{c}, Manifolds of holomorphic mappings from strongly pseudoconvex domains, Asian J. Math. 11 (2007), 113--126.
 \bibitem{Lo} B. Loo, The space of harmonic maps of $S^2$ into $S^4$, Trans. Amer. Math. Soc. 313 (1989), 81--102.
 \bibitem{LMV} K. Lu, E. Mukhin and A. Varchenko, Self-dual Grassmannian, Wronski map, and representations of $\mathfrak{gl}_N$, $\mathfrak{sp}_{2r}$, $\mathfrak{so}_{2r+1}$, \href{https://arxiv.org/abs/1705.02048}{arXiv:1705.02048}.
-\bibitem{M} A. Maeda, Pure dimension of spaces of superminimal surfaces of high degree in the four-sphere, preprint (2026), \href{https://doi.org/10.5281/zenodo.25519299}{doi:10.5281/zenodo.25519299}.
+\bibitem{M} A. Maeda, Pure dimension of spaces of superminimal surfaces of high degree in the four-sphere, preprint (2026), version 1.2, \href{https://doi.org/10.5281/zenodo.25839982}{doi:10.5281/zenodo.25839982}.
 \bibitem{S} A. Maeda, The space of full harmonic two-spheres in an even-dimensional sphere, preprint (2026), \href{https://doi.org/10.5281/zenodo.25529759}{doi:10.5281/zenodo.25529759}.
 \bibitem{Ve} J.-L. Verdier, Applications harmoniques de $S^2$ dans $S^4$, in: Geometry today (Rome, 1984), Progr. Math. 60, Birkh\"auser, 1985, 267--282.
 \end{thebibliography}
